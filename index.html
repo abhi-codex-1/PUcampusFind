@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind | Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div id="app">
+        <!-- Auth Section -->
+        <section id="auth-section" class="active-section">
+            <div class="glass-card auth-card">
+                <div class="logo-area">
+                    <i class="ph-fill ph-magnifying-glass-plus logo-icon"></i>
+                    <h1>CampusFind</h1>
+                    <p>Reconnect with what matters.</p>
+                </div>
+                <button id="google-login-btn" class="btn btn-primary btn-block">
+                    <i class="ph-bold ph-google-logo"></i>
+                    Sign in with Google
+                </button>
+                <div class="divider"><span>or</span></div>
+                <div class="auth-forms-container">
+                    <!-- Toggle Buttons -->
+                    <div class="auth-toggle">
+                        <button id="show-login-btn" class="active">Login</button>
+                        <button id="show-signup-btn">Sign Up</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form active-form">
+                        <div class="input-group">
+                            <i class="ph ph-envelope-simple"></i>
+                            <input type="email" id="login-email" placeholder="University Email" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-lock-key"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-block">Login</button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signup-form" class="auth-form hidden">
+                        <div class="input-group">
+                            <i class="ph ph-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-buildings"></i>
+                            <input type="text" id="signup-dept" placeholder="Department (e.g. CS)" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <i class="ph ph-graduation-cap"></i>
+                                <input type="number" id="signup-year" placeholder="Year" min="1" max="5" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="ph ph-image"></i>
+                                <input type="url" id="signup-avatar" placeholder="Avatar URL">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-envelope-simple"></i>
+                            <input type="email" id="signup-email" placeholder="University Email" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="ph ph-lock-key"></i>
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-block">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section id="dashboard-section" class="hidden">
+            <nav class="glass-nav">
+                <div class="nav-logo">
+                    <i class="ph-fill ph-magnifying-glass-plus"></i>
+                    <span>CampusFind</span>
+                </div>
+                <div class="nav-user">
+                    <span id="user-name">Student</span>
+                    <button id="logout-btn" class="btn-icon" title="Logout">
+                        <i class="ph ph-sign-out"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <div class="tabs-container glass-panel">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="lost">
+                            <i class="ph ph-question"></i> Lost Items
+                        </button>
+                        <button class="tab-btn" data-tab="found">
+                            <i class="ph ph-check-circle"></i> Found Items
+                        </button>
+                        <button class="tab-btn highlight" data-tab="report">
+                            <i class="ph ph-plus"></i> Report Item
+                        </button>
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- Lost Items Feed -->
+                        <div id="lost-view" class="view active-view">
+                            <div class="feed-header">
+                                <h2>Lost on Campus</h2>
+                                <div class="filter-group">
+                                    <input type="text" id="search-lost" placeholder="Search lost items..."
+                                        class="search-input">
+                                </div>
+                            </div>
+                            <div id="lost-items-grid" class="items-grid">
+                                <!-- Items injected here -->
+                                <div class="loading-spinner"><i class="ph ph-spinner ph-spin"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Found Items Feed -->
+                        <div id="found-view" class="view">
+                            <div class="feed-header">
+                                <h2>Found on Campus</h2>
+                                <div class="filter-group">
+                                    <input type="text" id="search-found" placeholder="Search found items..."
+                                        class="search-input">
+                                </div>
+                            </div>
+                            <div id="found-items-grid" class="items-grid">
+                                <!-- Items injected here -->
+                                <div class="loading-spinner"><i class="ph ph-spinner ph-spin"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Report Form -->
+                        <div id="report-view" class="view">
+                            <div class="form-container">
+                                <h2>Report an Item</h2>
+                                <p>Help the community by reporting what you've lost or found.</p>
+
+                                <form id="report-form">
+                                    <div class="form-type-selector">
+                                        <label class="radio-card">
+                                            <input type="radio" name="type" value="lost" checked>
+                                            <div class="card-content">
+                                                <i class="ph ph-question"></i>
+                                                <span>I Lost Something</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="type" value="found">
+                                            <div class="card-content">
+                                                <i class="ph ph-check-circle"></i>
+                                                <span>I Found Something</span>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>What is it?</label>
+                                        <input type="text" id="item-title"
+                                            placeholder="e.g., Blue Hydroflask, AirPods Case" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <textarea id="item-desc" rows="4"
+                                            placeholder="Provide details like color, distinct marks, etc."
+                                            required></textarea>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input type="text" id="item-location" placeholder="e.g., Library 2nd Floor"
+                                                required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Date</label>
+                                            <input type="date" id="item-date" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Contact Info (Optional)</label>
+                                        <input type="text" id="item-contact" placeholder="Email or Phone number">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg btn-block">Submit
+                                        Report</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="chat-modal hidden">
+        <div class="chat-header">
+            <div class="chat-user-info">
+                <img id="chat-avatar" src="" alt="Avatar" class="chat-avatar-img">
+                <span id="chat-username">User</span>
+            </div>
+            <button id="close-chat-btn" class="btn-icon"><i class="ph ph-x"></i></button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <!-- Messages injected here -->
+        </div>
+        <form id="chat-form" class="chat-input-area">
+            <input type="text" id="message-input" placeholder="Type a message..." required>
+            <button type="submit" class="btn-icon send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
+        </form>
+    </div>
+
+    <!-- Chat List Modal -->
+    <div id="chat-list-modal" class="chat-modal hidden">
+        <div class="chat-header">
+            <h3>Conversations</h3>
+            <button id="close-chat-list-btn" class="btn-icon"><i class="ph ph-x"></i></button>
+        </div>
+        <div id="chat-list-container" class="chat-list-container">
+            <!-- Chat items injected here -->
+        </div>
+    </div>
+
+    <!-- Complete Profile Modal -->
+    <div id="complete-profile-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <h2>Complete Your Profile</h2>
+            <p>Please provide a few more details to continue.</p>
+            <form id="complete-profile-form">
+                <div class="input-group">
+                    <i class="ph ph-buildings"></i>
+                    <input type="text" id="complete-dept" placeholder="Department (e.g. CS)" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-graduation-cap"></i>
+                    <input type="number" id="complete-year" placeholder="Year" min="1" max="5" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-phone"></i>
+                    <input type="tel" id="complete-phone" placeholder="Phone Number (Optional)">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save & Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="ph ph-info"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
